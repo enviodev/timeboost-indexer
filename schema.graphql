@@ -1,0 +1,88 @@
+type AuctionRound {
+  id: ID!
+  round: BigInt!
+  isMultiBidAuction: Boolean!
+  firstPriceBidder: String!
+  firstPriceExpressLaneController: String!
+  firstPriceAmount: BigInt!
+  price: BigInt!
+  blockNumber: Int!
+  blockTimestamp: Int!
+}
+
+type ExpressLaneAssignment {
+  id: ID!
+  round: BigInt!
+  previousController: String!
+  newController: String!
+  transferor: String!
+  startTimestamp: BigInt!
+  endTimestamp: BigInt!
+  blockNumber: Int!
+  blockTimestamp: Int!
+}
+
+type DepositEvent {
+  id: ID!
+  account: String!
+  amount: BigInt!
+  blockNumber: Int!
+  blockTimestamp: Int!
+}
+
+type WithdrawalInitiatedEvent {
+  id: ID!
+  account: String!
+  withdrawalAmount: BigInt!
+  roundWithdrawable: BigInt!
+  blockNumber: Int!
+  blockTimestamp: Int!
+}
+
+type WithdrawalFinalizedEvent {
+  id: ID!
+  account: String!
+  withdrawalAmount: BigInt!
+  blockNumber: Int!
+  blockTimestamp: Int!
+}
+
+type TransferorSet {
+  id: ID!
+  expressLaneController: String!
+  transferor: String!
+  fixedUntilRound: BigInt!
+  blockNumber: Int!
+  blockTimestamp: Int!
+}
+
+type ReservePriceUpdate {
+  id: ID!
+  oldReservePrice: BigInt!
+  newReservePrice: BigInt!
+  blockNumber: Int!
+  blockTimestamp: Int!
+}
+
+type MinReservePriceUpdate {
+  id: ID!
+  oldPrice: BigInt!
+  newPrice: BigInt!
+  blockNumber: Int!
+  blockTimestamp: Int!
+}
+
+type BeneficiaryUpdate {
+  id: ID!
+  oldBeneficiary: String!
+  newBeneficiary: String!
+  blockNumber: Int!
+  blockTimestamp: Int!
+}
+
+type AuctionConfig {
+  id: ID!
+  reservePrice: BigInt!
+  minReservePrice: BigInt!
+  beneficiary: String!
+}

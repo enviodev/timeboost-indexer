@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=./node_modules/envio/evm.schema.json
+name: timeboost-indexer
+description: Timeboost ExpressLaneAuction Indexer
+contracts:
+  - name: ExpressLaneAuction
+    events:
+      - event: "AuctionResolved(bool isMultiBidAuction, uint64 indexed round, address indexed firstPriceBidder, address indexed firstPriceExpressLaneController, uint256 firstPriceAmount, uint256 price)"
+      - event: "SetExpressLaneController(uint64 round, address indexed previousExpressLaneController, address indexed newExpressLaneController, address indexed transferor, uint64 startTimestamp, uint64 endTimestamp)"
+      - event: "Deposit(address indexed account, uint256 amount)"
+      - event: "WithdrawalInitiated(address indexed account, uint256 withdrawalAmount, uint256 roundWithdrawable)"
+      - event: "WithdrawalFinalized(address indexed account, uint256 withdrawalAmount)"
+      - event: "SetTransferor(address indexed expressLaneController, address indexed transferor, uint64 fixedUntilRound)"
+      - event: "SetReservePrice(uint256 oldReservePrice, uint256 newReservePrice)"
+      - event: "SetMinReservePrice(uint256 oldPrice, uint256 newPrice)"
+      - event: "SetBeneficiary(address oldBeneficiary, address newBeneficiary)"
+chains:
+  - id: 42161 # Arbitrum One
+    start_block: 0
+    contracts:
+      - name: ExpressLaneAuction
+        address: 0x5fcb496a31b7ae91e7c9078ec662bd7a55cd3079
