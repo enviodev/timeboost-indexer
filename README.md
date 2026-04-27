@@ -7,7 +7,7 @@ Indexes Arbitrum [ExpressLaneAuction](https://docs.arbitrum.io/how-arbitrum-work
 - [Node.js v22+ (v24 recommended)](https://nodejs.org/en/download/current)
 - [pnpm (use v8 or newer)](https://pnpm.io/installation)
 - [Docker](https://www.docker.com/products/docker-desktop/) or [Podman](https://podman.io/)
-- A HyperSync API token — get one at [envio.dev](https://envio.dev)
+- A HyperSync API token (get one at [envio.dev](https://envio.dev))
 
 ### Setup
 
